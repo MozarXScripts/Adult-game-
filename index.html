@@ -1,177 +1,316 @@
-export default function AgeVerification() {
-  const handleNo = () => {
-    window.location.href = 'https://www.youtube.com/watch?v=e_04ZrNroTo';
-  };
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Verification</title>
 
-  const handleYes = () => {
-    const gate = document.getElementById('gate');
-    const twist = document.getElementById('twist');
-    const message = document.getElementById('message');
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0d0d;
+      font-family: 'DM Sans', sans-serif;
+      color: #f0ece4;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(180, 120, 60, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 70%, rgba(100, 80, 160, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    #gate {
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a08050;
+      border: 1px solid rgba(160, 128, 80, 0.35);
+      padding: 5px 14px;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    #gate h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    #gate p {
+      font-size: 15px;
+      color: #888;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 13px 40px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid;
+    }
+
+    #btn-yes {
+      background: #a08050;
+      border-color: #a08050;
+      color: #0d0d0d;
+    }
+
+    #btn-yes:hover {
+      background: #b8965e;
+      border-color: #b8965e;
+      transform: translateY(-1px);
+    }
+
+    #btn-no {
+      background: transparent;
+      border-color: rgba(240, 236, 228, 0.2);
+      color: #888;
+    }
+
+    #btn-no:hover {
+      border-color: rgba(240, 236, 228, 0.4);
+      color: #aaa;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: rgba(160, 128, 80, 0.4);
+      margin: 2rem auto 0;
+    }
+
+    #twist {
+      display: none;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    #twist p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    #twist.fading {
+      animation: fadeOut 1.5s ease forwards;
+    }
+
+    #message {
+      display: none;
+      opacity: 0;
+      transition: opacity 1.8s ease;
+    }
+
+    #message.visible {
+      opacity: 1;
+    }
+
+    .msg-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a08050;
+      margin-bottom: 2rem;
+    }
+
+    #message p {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 2;
+      color: #c8c4bc;
+      text-align: left;
+    }
+
+    #message p strong {
+      color: #f0ece4;
+      font-weight: 500;
+    }
+
+    .msg-divider {
+      width: 32px;
+      height: 1px;
+      background: rgba(160, 128, 80, 0.4);
+      margin: 1.5rem 0;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="app">
+
+  <div id="gate">
+    <div class="badge">Adults only</div>
+
+    <h1>
+      Are you 18 years<br>
+      of age or older?
+    </h1>
+
+    <p>
+      This content is intended for adults only.<br>
+      Please confirm your age to continue.
+    </p>
+
+    <div class="btn-row">
+      <button id="btn-yes" onclick="handleYes()">
+        Yes, I'm 18+
+      </button>
+
+      <button id="btn-no" onclick="handleNo()">
+        No
+      </button>
+    </div>
+
+    <div class="divider"></div>
+  </div>
+
+  <div id="twist">
+    <p>wow, you thought this was porn didn't you..</p>
+  </div>
+
+  <div id="message">
+    <div class="msg-label">A word for you</div>
+
+    <p>
+      <strong>Porn doesn't destroy you in one moment</strong>
+      — it slowly steals your focus, confidence, discipline, and time.
+      Every urge is a choice between temporary pleasure and the person
+      you want to become.
+    </p>
+
+    <div class="msg-divider"></div>
+
+    <p>
+      You don't need to be perfect.
+      <strong>You just need to win today.</strong>
+    </p>
+
+    <div class="msg-divider"></div>
+
+    <p>
+      When the urge comes, <strong>move</strong>.
+      Get up, go outside, exercise, call someone,
+      do something productive. Urges pass.
+      Strength grows every time you don't give in.
+    </p>
+
+    <div class="msg-divider"></div>
+
+    <p>
+      <strong>
+        Real confidence comes from controlling yourself
+        when nobody is watching.
+      </strong>
+    </p>
+  </div>
+
+</div>
+
+<script>
+  function handleNo() {
+    window.location.href =
+      'https://www.youtube.com/watch?v=e_04ZrNroTo';
+  }
+
+  function handleYes() {
+    var gate = document.getElementById('gate');
+    var twist = document.getElementById('twist');
+    var message = document.getElementById('message');
 
     gate.style.animation = 'fadeOut 0.5s ease forwards';
 
-    setTimeout(() => {
+    setTimeout(function () {
       gate.style.display = 'none';
       twist.style.display = 'block';
 
-      setTimeout(() => {
+      setTimeout(function () {
         twist.classList.add('fading');
 
-        setTimeout(() => {
+        setTimeout(function () {
           twist.style.display = 'none';
+
           message.style.display = 'block';
 
-          setTimeout(() => {
+          setTimeout(function () {
             message.classList.add('visible');
           }, 80);
+
         }, 1500);
+
       }, 10000);
+
     }, 500);
-  };
+  }
+</script>
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0d0d0d] text-[#f0ece4] overflow-hidden relative font-sans">
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_50%_at_20%_30%,rgba(180,120,60,0.08)_0%,transparent_60%),radial-gradient(ellipse_50%_60%_at_80%_70%,rgba(100,80,160,0.06)_0%,transparent_60%)]" />
-
-      <style>{`
-        @keyframes fadeUp {
-          from {
-            opacity: 0;
-            transform: translateY(18px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes fadeOut {
-          from {
-            opacity: 1;
-          }
-          to {
-            opacity: 0;
-          }
-        }
-
-        .fade-up {
-          animation: fadeUp 0.8s ease both;
-        }
-
-        .fade-out {
-          animation: fadeOut 1.5s ease forwards;
-        }
-      `}</style>
-
-      <div className="relative w-full max-w-[560px] p-8 text-center">
-        <div id="gate" className="fade-up">
-          <div className="inline-block text-[11px] font-medium tracking-[0.18em] uppercase text-[#a08050] border border-[rgba(160,128,80,0.35)] px-[14px] py-[5px] rounded-sm mb-8">
-            Adults only
-          </div>
-
-          <h1 className="text-[clamp(28px,5vw,40px)] leading-[1.25] mb-4 font-serif font-normal">
-            Are you 18 years
-            <br />
-            of age or older?
-          </h1>
-
-          <p className="text-[15px] text-[#888] leading-[1.8] mb-10 font-light">
-            This content is intended for adults only.
-            <br />
-            Please confirm your age to continue.
-          </p>
-
-          <div className="flex gap-3 justify-center">
-            <button
-              onClick={handleYes}
-              className="text-[14px] font-medium tracking-[0.06em] px-10 py-[13px] rounded-sm border border-[#a08050] bg-[#a08050] text-[#0d0d0d] transition-all duration-200 hover:bg-[#b8965e] hover:border-[#b8965e] hover:-translate-y-[1px]"
-            >
-              Yes, I'm 18+
-            </button>
-
-            <button
-              onClick={handleNo}
-              className="text-[14px] font-medium tracking-[0.06em] px-10 py-[13px] rounded-sm border border-[rgba(240,236,228,0.2)] text-[#888] transition-all duration-200 hover:border-[rgba(240,236,228,0.4)] hover:text-[#aaa]"
-            >
-              No
-            </button>
-          </div>
-
-          <div className="w-12 h-px bg-[rgba(160,128,80,0.4)] mx-auto mt-8" />
-        </div>
-
-        <div id="twist" className="hidden fade-up">
-          <p className="font-serif text-[clamp(22px,4vw,32px)] leading-[1.5] font-normal">
-            wow, you thought this was porn didn't you..
-          </p>
-        </div>
-
-        <div id="message" className="hidden opacity-0 transition-opacity duration-[1800ms]">
-          <div className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#a08050] mb-8">
-            A word for you
-          </div>
-
-          <div className="space-y-6 text-left text-[16px] leading-[2] text-[#c8c4bc] font-light">
-            <div>
-              <p>
-                <strong className="text-[#f0ece4] font-medium">
-                  Porn doesn't destroy you in one moment
-                </strong>{' '}
-                — it slowly steals your focus, confidence, discipline, and time.
-                Every urge is a choice between temporary pleasure and the person
-                you want to become.
-              </p>
-            </div>
-
-            <div className="w-8 h-px bg-[rgba(160,128,80,0.4)]" />
-
-            <p>
-              You don't need to be perfect.{' '}
-              <strong className="text-[#f0ece4] font-medium">
-                You just need to win today.
-              </strong>
-            </p>
-
-            <div className="w-8 h-px bg-[rgba(160,128,80,0.4)]" />
-
-            <p>
-              When the urge comes,{' '}
-              <strong className="text-[#f0ece4] font-medium">move</strong>.
-              Get up, go outside, exercise, call someone, do something
-              productive. Urges pass. Strength grows every time you don't give
-              in.
-            </p>
-
-            <div className="w-8 h-px bg-[rgba(160,128,80,0.4)]" />
-
-            <p>
-              <strong className="text-[#f0ece4] font-medium">
-                Real confidence comes from controlling yourself when nobody is
-                watching.
-              </strong>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            const observer = new MutationObserver(() => {
-              const message = document.getElementById('message');
-              if (message && message.style.display === 'block') {
-                message.classList.add('opacity-100');
-              }
-            });
-
-            observer.observe(document.body, {
-              childList: true,
-              subtree: true,
-              attributes: true,
-            });
-          `,
-        }}
-      />
-    </div>
-  );
-}
+</body>
+</html>
